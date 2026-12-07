@@ -1,10 +1,7 @@
-import './App.css'
-import FourInRow from "./components/FourInRow.jsx";
+import FourInRow from "./components/FourInRow";
+
 function App() {
-  return (
-    <>
-      <FourInRow />
-    </>
-  )
+    return <FourInRow />;
 }
-export default App
+
+export default App;

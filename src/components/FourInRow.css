@@ -212,11 +212,39 @@ h3 {
     }
 }
 
+/* ההודעה קופצת כחלון קטן בראש המסך, גם כשגוללים למטה */
 .message {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
     margin: 0;
-    padding: 6px 14px;
-    background-color: #ffffff20;
-    border-radius: 8px;
+    padding: 14px 28px;
+    max-width: 85%;
+    background-color: #1b1f3b;
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    border: 3px solid #ffb703;
+    border-radius: 14px;
+    box-shadow: 0 0 0 6px #ffb70340, 0 12px 30px #000000a0;
+    animation: popup 0.4s ease;
+}
+
+@keyframes popup {
+    0% {
+        transform: translateX(-50%) translateY(-40px) scale(0.8);
+        opacity: 0;
+    }
+    70% {
+        transform: translateX(-50%) translateY(4px) scale(1.05);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(0) scale(1);
+    }
 }
 
 .winner-text {

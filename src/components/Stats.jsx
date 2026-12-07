@@ -2,7 +2,6 @@ import {getPlayerName} from "./constants";
 
 function Stats({gamesPlayed, wins1, wins2, score1, score2, name1, name2, color1, color2}) {
 
-
     return (
         <section className="stats">
             <h3>סטטיסטיקה ({gamesPlayed} משחקים)</h3>

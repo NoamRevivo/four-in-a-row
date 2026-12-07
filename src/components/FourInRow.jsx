@@ -5,11 +5,7 @@ import Stats from "./Stats";
 import Settings from "./Settings";
 import Status from "./Status";
 import Board from "./Board";
-import {colorsList, TURN_TIME, MIN_SIZE, MAX_SIZE, getPlayerName} from "./constants";
-
-const DEFAULT_ROWS = 6;
-const DEFAULT_COLS = 7;
-const WIN_COUNT = 4;
+import {colorsList, TURN_TIME, MIN_SIZE, MAX_SIZE, DEFAULT_ROWS, DEFAULT_COLS, WIN_COUNT, getPlayerName} from "./constants";
 
 function FourInRow() {
 
@@ -24,7 +20,7 @@ function FourInRow() {
         }
         return tempBoard;
     }
-
+    const [gameNumber, setGameNumber] = useState(0);
     const [gameStarted, setGameStarted] = useState(false);
     const [rows, setRows] = useState(DEFAULT_ROWS);
     const [cols, setCols] = useState(DEFAULT_COLS);
@@ -33,7 +29,7 @@ function FourInRow() {
     const [color1, setColor1] = useState(colorsList[0].value);
     const [color2, setColor2] = useState(colorsList[1].value);
 
-    const [board, setBoard] = useState(createBoard(DEFAULT_ROWS, DEFAULT_COLS));
+    const [board, setBoard] = useState(() => createBoard(DEFAULT_ROWS, DEFAULT_COLS));
     const [player, setPlayer] = useState(1);
     const [winner, setWinner] = useState(null);
     const [winningCells, setWinningCells] = useState([]);
@@ -47,14 +43,13 @@ function FourInRow() {
     const [wins2, setWins2] = useState(0);
     const [gamesPlayed, setGamesPlayed] = useState(0);
 
-
     useEffect(() => {
         if (!gameStarted || winner !== null) {
             return;
         }
         const timer = setTimeout(() => {
             if (timeLeft === 1) {
-                setMessage("ל-" + getPlayerName(player, name1, name2) + " נגמר הזמן, התור עבר ל-" + getPlayerName(player === 1 ? 2 : 1, name1, name2));
+                setMessage("נגמר הזמן של " + getPlayerName(player, name1, name2) + ", עכשיו התור של " + getPlayerName(player === 1 ? 2 : 1, name1, name2));
                 setPlayer(player === 1 ? 2 : 1);
                 setTimeLeft(TURN_TIME);
             } else {
@@ -62,7 +57,7 @@ function FourInRow() {
             }
         }, 1000);
         return () => clearTimeout(timer);
-    }, [timeLeft, player, gameStarted, winner, name1, name2]);
+    }, [timeLeft, player, gameStarted, winner, name1, name2, gameNumber]);
 
     const clearGame = (newBoard) => {
         setBoard(newBoard);
@@ -72,11 +67,12 @@ function FourInRow() {
         setLastMove(null);
         setTimeLeft(TURN_TIME);
         setMessage("");
+        setGameNumber(gameNumber + 1);
     }
 
     const startGame = () => {
         if (rows < MIN_SIZE || rows > MAX_SIZE || cols < MIN_SIZE || cols > MAX_SIZE
-            ||! Number.isInteger(rows)||!Number.isInteger(cols)) {
+            || !Number.isInteger(rows) || !Number.isInteger(cols)) {
             alert("גודל הלוח צריך להיות מספר שלם בין " + MIN_SIZE + " ל-" + MAX_SIZE);
             return;
         }
@@ -156,7 +152,7 @@ function FourInRow() {
             setWins2(wins2 + 1);
         }
         setGamesPlayed(gamesPlayed + 1);
-        setMessage(getPlayerName(1, name1, name2) + " קיבל " + count1 + " נקודות, " + getPlayerName(2, name1, name2) + " קיבל " + count2 + " נקודות");
+        setMessage("נקודות: " + getPlayerName(1, name1, name2) + " " + count1 + ", " + getPlayerName(2, name1, name2) + " " + count2);
     }
 
     const handleColumnClick = (col) => {

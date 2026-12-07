@@ -1,3 +1,10 @@
+export const MIN_SIZE = 4;
+export const MAX_SIZE = 10;
+export const DEFAULT_ROWS = 6;
+export const DEFAULT_COLS = 7;
+export const WIN_COUNT = 4;
+export const TURN_TIME = 10;
+
 export const colorsList = [
     {name: "אדום", value: "#e63946"},
     {name: "צהוב", value: "#ffd60a"},
@@ -8,20 +15,8 @@ export const colorsList = [
     {name: "ורוד", value: "#ff70a6"}
 ];
 
-export const TURN_TIME = 10;
-export const MIN_SIZE = 4;
-export const MAX_SIZE = 10;
-
-export const getColor = (p, color1, color2) => {
-    if (p === 1) {
-        return color1;
-    }
-    return color2;
-}
-
-// אם לא הוקלד שם (או רק רווחים) מציגים "שחקן 1" / "שחקן 2"
-export const getPlayerName = (p, name1, name2) => {
-    if (p === 1) {
+export const getPlayerName = (player, name1, name2) => {
+    if (player === 1) {
         if (name1.trim() !== "") {
             return name1.trim();
         }
@@ -31,4 +26,20 @@ export const getPlayerName = (p, name1, name2) => {
         return name2.trim();
     }
     return "שחקן 2";
-}
+};
+
+export const getColor = (player, color1, color2) => {
+    if (player === 1) {
+        return color1;
+    }
+    return color2;
+};
+
+export const getColorName = (colorValue) => {
+    for (let i = 0; i < colorsList.length; i++) {
+        if (colorsList[i].value === colorValue) {
+            return colorsList[i].name;
+        }
+    }
+    return colorValue;
+};
