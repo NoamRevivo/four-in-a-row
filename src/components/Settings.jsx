@@ -1,4 +1,4 @@
-import {colorsList, MIN_SIZE, MAX_SIZE} from "./constants";
+import {colorsList, MIN_SIZE, MAX_SIZE, getTeam} from "./constants";
 
 function Settings({rows, cols, name1, name2, color1, color2, setRows, setCols, setName1, setName2, setColor1, setColor2, onStart}) {
 
@@ -46,14 +46,14 @@ function Settings({rows, cols, name1, name2, color1, color2, setRows, setCols, s
 
             <div className="settings-row">
                 <label>
-                    <span className="dot" style={{backgroundColor: color1}}></span>
+                    <span className={"dot " + getTeam(color1)} style={{backgroundColor: color1}}></span>
                     צבע שחקן 1:
                     <select value={color1} onChange={(e) => setColor1(e.target.value)}>
                         {renderColorOptions(color2)}
                     </select>
                 </label>
                 <label>
-                    <span className="dot" style={{backgroundColor: color2}}></span>
+                    <span className={"dot " + getTeam(color2)} style={{backgroundColor: color2}}></span>
                     צבע שחקן 2:
                     <select value={color2} onChange={(e) => setColor2(e.target.value)}>
                         {renderColorOptions(color1)}

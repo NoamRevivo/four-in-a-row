@@ -1,4 +1,4 @@
-import {getColor} from "./constants";
+import {getColor, getTeam} from "./constants";
 
 function Board({board, player, winner, winningCells, lastMove, color1, color2, onColumnClick}) {
 
@@ -19,6 +19,10 @@ function Board({board, player, winner, winningCells, lastMove, color1, color2, o
                 let token = null;
                 if (board[i][j] !== 0) {
                     let tokenClass = "token";
+                    const team = getTeam(getColor(board[i][j], color1, color2));
+                    if (team !== "") {
+                        tokenClass += " " + team;
+                    }
                     if (lastMove !== null && lastMove.row === i && lastMove.col === j) {
                         tokenClass += " drop";
                     }
@@ -35,7 +39,7 @@ function Board({board, player, winner, winningCells, lastMove, color1, color2, o
             }
             columns.push(
                 <div key={j} className={winner === null ? "column" : "column locked"} onClick={() => onColumnClick(j)}>
-                    <div className="preview" style={{backgroundColor: getColor(player, color1, color2)}}></div>
+                    <div className={"preview " + getTeam(getColor(player, color1, color2))} style={{backgroundColor: getColor(player, color1, color2)}}></div>
                     {cells}
                 </div>
             );

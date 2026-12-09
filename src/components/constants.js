@@ -6,13 +6,14 @@ export const WIN_COUNT = 4;
 export const TURN_TIME = 10;
 
 export const colorsList = [
-    {name: "אדום", value: "#e63946"},
-    {name: "צהוב", value: "#ffd60a"},
-    {name: "ירוק", value: "#2ec4b6"},
-    {name: "כחול", value: "#3a86ff"},
-    {name: "סגול", value: "#9d4edd"},
-    {name: "כתום", value: "#fb8500"},
-    {name: "ורוד", value: "#ff70a6"}
+    {name: "הפועל באר שבע - אדום", value: "#e63946", team: "hbs"},
+    {name: "מכבי תל אביב - צהוב", value: "#ffd60a", team: "mta"},
+    {name: "ברצלונה - כחול", value: "#3a86ff", team: "fcb"},
+    {name: "ריאל מדריד - לבן", value: "#ffffff", team: "rma"},
+    {name: "ירוק", value: "#2ec4b6", team: ""},
+    {name: "סגול", value: "#9d4edd", team: ""},
+    {name: "כתום", value: "#fb8500", team: ""},
+    {name: "ורוד", value: "#ff70a6", team: ""}
 ];
 
 export const getPlayerName = (player, name1, name2) => {
@@ -42,4 +43,13 @@ export const getColorName = (colorValue) => {
         }
     }
     return colorValue;
+};
+
+export const getTeam = (colorValue) => {
+    for (let i = 0; i < colorsList.length; i++) {
+        if (colorsList[i].value === colorValue) {
+            return colorsList[i].team;
+        }
+    }
+    return "";
 };

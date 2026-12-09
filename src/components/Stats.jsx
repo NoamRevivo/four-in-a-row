@@ -1,4 +1,4 @@
-import {getPlayerName} from "./constants";
+import {getPlayerName, getTeam} from "./constants";
 
 function Stats({gamesPlayed, wins1, wins2, score1, score2, name1, name2, color1, color2}) {
 
@@ -15,12 +15,12 @@ function Stats({gamesPlayed, wins1, wins2, score1, score2, name1, name2, color1,
                 </thead>
                 <tbody>
                 <tr>
-                    <td><span className="dot" style={{backgroundColor: color1}}></span> {getPlayerName(1, name1, name2)}</td>
+                    <td><span className={"dot " + getTeam(color1)} style={{backgroundColor: color1}}></span> {getPlayerName(1, name1, name2)}</td>
                     <td>{wins1}</td>
                     <td>{score1}</td>
                 </tr>
                 <tr>
-                    <td><span className="dot" style={{backgroundColor: color2}}></span> {getPlayerName(2, name1, name2)}</td>
+                    <td><span className={"dot " + getTeam(color2)} style={{backgroundColor: color2}}></span> {getPlayerName(2, name1, name2)}</td>
                     <td>{wins2}</td>
                     <td>{score2}</td>
                 </tr>

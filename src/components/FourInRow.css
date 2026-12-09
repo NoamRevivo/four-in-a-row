@@ -10,15 +10,17 @@
 
 h1 {
     margin: 0;
-    font-size: 52px;
+    font-size: 58px;
+    font-weight: 900;
+    font-style: italic;
     letter-spacing: 2px;
     color: #ffffff;
-    text-shadow: 0 4px 0 #1d3fb8, 0 8px 20px #00000060;
+    text-shadow: 0 4px 0 #0c3d1a, 0 8px 18px #00000070;
 }
 
 h2 {
     margin: 0;
-    font-size: 26px;
+    font-size: 24px;
     display: flex;
     align-items: center;
     gap: 10px;
@@ -29,20 +31,81 @@ h3 {
     font-size: 20px;
 }
 
+/* ---------- תיבת התוספות: לוח טקטיקה ---------- */
 .features {
     width: 100%;
-    box-sizing: border-box;
-    background-color: #fff8e1;
-    color: #3b2f00;
-    border-right: 8px solid #ffb703;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.features details {
+    background-color: #ffffff;
+    color: #10351c;
     border-radius: 12px;
-    padding: 16px 22px;
-    box-shadow: 0 6px 18px #00000040;
+    overflow: hidden;
+    box-shadow: 0 8px 20px #00000050;
+}
+
+/* הכותרת של כל חלק היא הכפתור שפותח וסוגר אותו */
+.features summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 22px;
+    background-color: #10351c;
+    color: #ffd600;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.2s;
+}
+
+.features summary::-webkit-details-marker {
+    display: none;
+}
+
+.features summary:hover {
+    background-color: #1b5a30;
+}
+
+.features summary::after {
+    content: "▼";
+    font-size: 14px;
+    transition: transform 0.25s;
+}
+
+.features details[open] summary::after {
+    transform: rotate(180deg);
+}
+
+/* כשהחלק סגור הכפתור נראה כמו כפתור משני */
+.features details:not([open]) summary {
+    background-color: #10351cdd;
+    color: #ffffff;
+}
+
+.features details[open] ul,
+.features details[open] p {
+    animation: open-box 0.3s ease;
+}
+
+@keyframes open-box {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .features ul {
-    margin: 0 0 10px;
-    padding-right: 20px;
+    margin: 14px 22px 10px;
+    padding-right: 26px;
 }
 
 .features li {
@@ -50,16 +113,21 @@ h3 {
     line-height: 1.5;
 }
 
-.features p {
-    margin: 0;
-    font-weight: bold;
+.features li::marker {
+    content: "⚽ ";
 }
 
+.features p.extra {
+    margin: 0 22px 14px;
+    font-style: italic;
+}
+
+/* ---------- הגדרות ---------- */
 .settings {
     width: 100%;
     box-sizing: border-box;
-    background-color: #ffffff15;
-    border: 1px solid #ffffff30;
+    background-color: #10351cdd;
+    border: 2px solid #ffffff50;
     border-radius: 16px;
     padding: 24px;
     display: flex;
@@ -85,38 +153,45 @@ h3 {
 .settings input,
 .settings select {
     padding: 8px 10px;
-    border: 2px solid #8fa8ff;
+    border: 2px solid #ffd600;
     border-radius: 8px;
     font-size: 16px;
     background-color: #ffffff;
-    color: #1b1f3b;
+    color: #10351c;
 }
 
 .settings input {
     width: 70px;
 }
 
-/* שדות השמות רחבים יותר משדות המספרים */
 .settings input[type="text"] {
     width: 150px;
 }
 
 .settings input::placeholder {
-    color: #9aa3c7;
+    color: #8aa593;
 }
 
+.settings .dot {
+    width: 44px;
+    height: 44px;
+}
+
+/* ---------- עיגולי צבע ---------- */
 .dot {
-    display: inline-block;
-    width: 18px;
-    height: 18px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 2px solid #ffffff;
     vertical-align: middle;
 }
 
 .dot.big {
-    width: 30px;
-    height: 30px;
+    width: 36px;
+    height: 36px;
 }
 
 /* ---------- כפתורים ---------- */
@@ -127,49 +202,69 @@ h3 {
 
 .main-button,
 .second-button {
-    padding: 12px 30px;
+    padding: 12px 28px;
     border: 0;
-    border-radius: 30px;
+    border-radius: 8px;
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: 0.15s;
 }
 
 .main-button {
-    background-color: #ffb703;
-    color: #1b1f3b;
-    box-shadow: 0 4px 0 #c98a00;
+    background-color: #ffffff;
+    color: #10351c;
+    box-shadow: 0 5px 0 #b9c9bd;
 }
 
 .main-button:hover {
     transform: translateY(-2px);
 }
 
+/* כפתור עם כרטיס צהוב של שופט */
 .second-button {
-    background-color: transparent;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #10351c;
     color: #ffffff;
-    border: 2px solid #ffffff80;
+    border: 2px solid #ffffff70;
 }
 
-.second-button:hover {
-    background-color: #ffffff20;
+.second-button::before {
+    content: "";
+    width: 14px;
+    height: 20px;
+    background-color: #ffd600;
+    border-radius: 2px;
+    transform: rotate(10deg);
+    box-shadow: 1px 1px 2px #00000080;
+    transition: 0.2s;
 }
 
-/* ---------- סטטוס ותור ---------- */
+.second-button:hover::before {
+    transform: rotate(-10deg) translateY(-4px);
+}
+
+/* ---------- סטטוס: לוח תוצאות ---------- */
 .status {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 8px;
     min-height: 90px;
+    background-color: #111111;
+    border: 4px solid #444444;
+    border-radius: 12px;
+    padding: 12px 26px;
+    box-shadow: 0 0 0 4px #111111, 0 10px 24px #00000080;
 }
 
 .timer {
     width: 260px;
-    height: 10px;
-    background-color: #ffffff30;
-    border-radius: 10px;
+    height: 8px;
+    background-color: #333333;
+    border-radius: 4px;
     overflow: hidden;
 }
 
@@ -180,16 +275,22 @@ h3 {
 
 .time-text {
     margin: 0;
-    font-size: 16px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #ff9f1c;
+    background-color: #000000;
+    padding: 2px 12px;
+    border-radius: 6px;
+    border: 1px solid #333333;
+    text-shadow: 0 0 8px #ff9f1c;
 }
 
 .time-text.hurry {
-    color: #ff6b6b;
-    font-weight: bold;
+    color: #ff3b3b;
+    text-shadow: 0 0 10px #ff3b3b;
     animation: shake 0.4s infinite;
 }
 
-/* כשנשארות 3 שניות גם פס הזמן רועד */
 .status:has(.hurry) .timer {
     animation: shake 0.4s infinite;
 }
@@ -222,14 +323,14 @@ h3 {
     margin: 0;
     padding: 14px 28px;
     max-width: 85%;
-    background-color: #1b1f3b;
+    background-color: #111111;
     color: #ffffff;
     font-size: 20px;
     font-weight: bold;
     text-align: center;
-    border: 3px solid #ffb703;
+    border: 3px solid #ff9f1c;
     border-radius: 14px;
-    box-shadow: 0 0 0 6px #ffb70340, 0 12px 30px #000000a0;
+    box-shadow: 0 0 0 6px #ff9f1c40, 0 12px 30px #000000a0;
     animation: popup 0.4s ease;
 }
 
@@ -249,6 +350,8 @@ h3 {
 
 .winner-text {
     font-size: 34px;
+    font-style: italic;
+    color: #ffd600;
     animation: pop 0.6s ease;
 }
 
@@ -264,27 +367,47 @@ h3 {
     }
 }
 
-/* ---------- הלוח ---------- */
+/* ---------- הלוח: שער עם רשת ---------- */
 .board {
     direction: ltr;
     display: flex;
-    filter: drop-shadow(0 12px 20px #00000070);
+    padding: 10px 10px 4px;
+    border: 10px solid #ffffff;
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    background-color: #ffffff18;
+    background-image: repeating-linear-gradient(45deg, #ffffff30 0 2px, transparent 2px 16px),
+                      repeating-linear-gradient(-45deg, #ffffff30 0 2px, transparent 2px 16px);
+    box-shadow: 6px 0 0 #d6d6d6, 0 14px 26px #00000060;
 }
 
 .column {
     display: flex;
     flex-direction: column;
     cursor: pointer;
+    border-radius: 32px;
+    transition: background-color 0.2s;
+}
+
+.column:hover {
+    background-color: #ffffff20;
 }
 
 .column.locked {
     cursor: default;
 }
 
+.column.locked:hover {
+    background-color: transparent;
+}
+
 .preview {
-    width: 44px;
-    height: 44px;
-    margin: 0 auto 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 46px;
+    height: 46px;
+    margin: 4px auto 10px;
     border-radius: 50%;
     opacity: 0;
     transition: opacity 0.15s;
@@ -301,47 +424,25 @@ h3 {
 .cell {
     width: 64px;
     height: 64px;
-    background-color: #1d4ed8;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.column:hover .cell {
-    background-color: #2b5ff0;
-}
-
-.column.locked:hover .cell {
-    background-color: #1d4ed8;
-}
-
-.column:first-child .cell:first-of-type {
-    border-top-left-radius: 14px;
-}
-
-.column:last-child .cell:first-of-type {
-    border-top-right-radius: 14px;
-}
-
-.column:first-child .cell:last-child {
-    border-bottom-left-radius: 14px;
-}
-
-.column:last-child .cell:last-child {
-    border-bottom-right-radius: 14px;
-}
-
 .hole {
-    width: 50px;
-    height: 50px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
-    background-color: #0b1437;
-    box-shadow: inset 0 4px 6px #00000080;
+    background-color: #0c3d1acc;
+    box-shadow: inset 0 4px 8px #000000aa;
 }
 
 .token {
     position: relative;
     z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     width: 100%;
     height: 100%;
     border-radius: 50%;
@@ -355,7 +456,7 @@ h3 {
 /* נפילה מלמעלה, ואז שתי קפיצות קטנות בנחיתה */
 @keyframes fall {
     0% {
-        transform: translateY(calc((var(--fall) * -64px) - 54px));
+        transform: translateY(calc((var(--fall) * -64px) - 60px));
         animation-timing-function: cubic-bezier(0.5, 0, 0.75, 1);
     }
     60% {
@@ -380,8 +481,8 @@ h3 {
 }
 
 .token.win {
-    outline: 4px solid #ffffff;
-    animation: blink 0.8s infinite alternate;
+    outline: 4px solid #ffd600;
+    animation: blink 0.6s infinite alternate;
 }
 
 @keyframes blink {
@@ -389,29 +490,91 @@ h3 {
         transform: scale(1);
     }
     to {
-        transform: scale(0.82);
+        transform: scale(0.84);
     }
 }
 
-/* ---------- סטטיסטיקה ---------- */
+/* ---------- סטטיסטיקה: טבלת ליגה ---------- */
 .stats {
-    background-color: #ffffff15;
-    border-radius: 14px;
-    padding: 16px 24px;
+    min-width: 420px;
+    background-color: #ffffff;
+    color: #10351c;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 0 0 6px;
     text-align: center;
+    box-shadow: 0 8px 20px #00000050;
+}
+
+.stats h3 {
+    margin: 0 0 6px;
+    padding: 8px 16px;
+    background-color: #10351c;
+    color: #ffd600;
 }
 
 .stats table {
+    width: 100%;
     border-collapse: collapse;
-    margin: 0 auto;
-}
-
-.stats th,
-.stats td {
-    padding: 8px 20px;
-    border-bottom: 1px solid #ffffff30;
 }
 
 .stats th {
-    color: #ffb703;
+    background-color: #e8efe9;
+    font-size: 15px;
+    padding: 6px 20px;
+}
+
+.stats td {
+    padding: 8px 20px;
+    border-bottom: 1px solid #dde5df;
+}
+
+.stats .dot {
+    width: 30px;
+    height: 30px;
+}
+
+/* ---------- לוגואים של הקבוצות ---------- */
+/* הצבע של השחקן נשאר כטבעת בקצה, והלוגו יושב על עיגול לבן בפנים */
+.hbs,
+.mta,
+.fcb,
+.rma {
+    position: relative;
+}
+
+.hbs::before,
+.mta::before,
+.fcb::before,
+.rma::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 78%;
+}
+
+.hbs::before {
+    background-image: url("/logos/hbs.png");
+}
+
+.mta::before {
+    background-image: url("/logos/mta.jpg");
+    background-size: 92%;
+}
+
+.fcb::before {
+    background-image: url("/logos/fcb.webp");
+}
+
+.rma::before {
+    background-image: url("/logos/rma.png");
+    background-size: 70%;
+}
+
+.rma {
+    box-shadow: inset 0 0 0 2px #febe10;
 }

@@ -3,5 +3,31 @@ body {
   min-height: 100vh;
   font-family: "Segoe UI", Arial, sans-serif;
   color: #ffffff;
-  background: radial-gradient(circle at top, #2a3a8f 0%, #141b4d 55%, #0b1033 100%);
+  background-color: #279035;
+  background-image: repeating-linear-gradient(90deg, #2e8b3d 0 80px, #279035 80px 160px);
+  background-attachment: fixed;
+}
+
+/* קו האמצע ועיגול המרכז של המגרש */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  border-left: 4px solid #ffffff40;
+  z-index: -1;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 300px;
+  height: 300px;
+  border: 4px solid #ffffff40;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: -1;
 }
